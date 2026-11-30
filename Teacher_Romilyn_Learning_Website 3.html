@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MathSpark – Math Basics: Learn and Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&family=Noto+Sans+Thai:wght@400;600;800&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f8;--grid:#d6e3ec;--ink:#14263d;--mute:#4d6076;--card:#fff;--line:#c3d3e0;--brand:#0d6e6e;--brand-ink:#fff;--mark:#ffd84d;--ok:#16794a;--bad:#b3261e;--okbg:#dff3e8;--badbg:#fbe3e1;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b2a;--grid:#182a3e;--ink:#e8f0f7;--mute:#9db1c4;--card:#162537;--line:#2b415a;--brand:#4fd1c5;--brand-ink:#06201f;--mark:#e6c235;--ok:#6fdca0;--bad:#ff9a92;--okbg:#14382a;--badbg:#44201f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1b2a;--grid:#182a3e;--ink:#e8f0f7;--mute:#9db1c4;--card:#162537;--line:#2b415a;--brand:#4fd1c5;--brand-ink:#06201f;--mark:#e6c235;--ok:#6fdca0;--bad:#ff9a92;--okbg:#14382a;--badbg:#44201f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.6 Lexend,"Noto Sans Thai",system-ui,sans-serif;color:var(--ink);background-color:var(--bg);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+header{padding:2rem 1.25rem 1rem;max-width:1050px;margin:auto}
+h1{font:800 clamp(2rem,6vw,3.4rem)/1.05 "Bricolage Grotesque",Lexend,sans-serif;margin:0 0 .5rem;letter-spacing:-.02em}
+h1 span{background:var(--mark);color:#14263d;padding:0 .25em;border-radius:.15em}\n.greeting{font-weight:600;color:var(--brand);font-size:1.05rem;margin:0 0 .45rem}
+header p{margin:0;color:var(--mute);max-width:46ch}
+.wrap{max-width:1050px;margin:auto;padding:0 1.25rem 3rem;display:grid;grid-template-columns:220px 1fr;gap:1.5rem}
+nav{align-self:start;position:sticky;top:1rem;display:flex;flex-direction:column;gap:.35rem}
+nav h2{font-size:.95rem;margin:.8rem 0 .2rem;color:var(--mute);font-weight:600}
+nav button{font:inherit;text-align:left;padding:.55rem .8rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:.6rem;cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}
+nav button .sym{font:800 1.1rem "Bricolage Grotesque",sans-serif;color:var(--brand)}
+nav button[aria-current="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+nav button[aria-current="true"] .sym{color:var(--brand-ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+main{background:var(--card);border:1.5px solid var(--line);border-radius:1rem;padding:1.5rem;min-width:0}
+main h2{font:800 2rem/1.1 "Bricolage Grotesque",sans-serif;margin:0 0 .75rem}
+main h3{font:700 1.15rem "Bricolage Grotesque",sans-serif;margin:1.5rem 0 .4rem}
+.lead{font-size:1.1rem}
+.ex{background:var(--bg);border-left:6px solid var(--brand);padding:.8rem 1rem;border-radius:.4rem;margin:.6rem 0}
+.ex b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+.tip{background:var(--mark);color:#14263d;padding:.7rem 1rem;border-radius:.5rem;margin:1rem 0}
+ul{padding-left:1.2rem}
+.bar{display:flex;height:28px;max-width:320px;border:2px solid var(--ink);border-radius:5px;overflow:hidden;margin:.3rem 0}
+.bar i{flex:1;border-right:2px solid var(--ink)}.bar i:last-child{border:0}.bar i.on{background:var(--brand)}
+.practice{border-top:2px dashed var(--line);margin-top:1.5rem;padding-top:1rem}
+.q{font:800 clamp(1.6rem,5vw,2.2rem) "Bricolage Grotesque",sans-serif;margin:.4rem 0 .8rem;overflow-wrap:anywhere}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+input{font:inherit;font-size:1.2rem;padding:.55rem .8rem;width:11rem;border:2px solid var(--ink);border-radius:.6rem;background:var(--card);color:var(--ink)}
+.btn{font:600 1rem Lexend,sans-serif;padding:.6rem 1.1rem;border-radius:.6rem;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+#fb{min-height:3rem;margin-top:.8rem;padding:.6rem .9rem;border-radius:.5rem}
+#fb.ok{background:var(--okbg);color:var(--ok)}#fb.bad{background:var(--badbg);color:var(--bad)}
+.score{color:var(--mute);margin:.5rem 0 0}
+footer{text-align:center;color:var(--mute);padding-bottom:2rem;font-size:.9rem}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:.4rem}nav h2{display:none}nav button{white-space:nowrap}}
+.top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.lang{display:flex;border:2px solid var(--ink);border-radius:.6rem;overflow:hidden;flex:none}
+.lang button{font:600 .95rem Lexend,"Noto Sans Thai",sans-serif;padding:.4rem .8rem;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+:lang(th) h1,:lang(th) h2,:lang(th) h3,:lang(th) .q,:lang(th) .sym,:lang(th) .ex b,:lang(th) .tn{font-family:"Noto Sans Thai",Lexend,sans-serif}
+:lang(th) h1{line-height:1.3}
+.stats{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-weight:600}
+.prog{height:16px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin:.4rem 0 1rem}
+.prog i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.tasks{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.tasks li{display:flex;gap:.6rem;align-items:center;border:1.5px solid var(--line);border-radius:.7rem;padding:.4rem .6rem}
+.tasks li.on{background:var(--okbg);border-color:var(--ok)}
+.tasks label{display:flex;gap:.7rem;align-items:center;flex:1;cursor:pointer;min-width:0}
+.tasks input{width:1.5rem;height:1.5rem;accent-color:var(--brand);flex:none}
+.tn{font:800 1.2rem "Bricolage Grotesque",sans-serif;width:1.8rem;text-align:center;flex:none}
+.tt{display:flex;flex-direction:column;gap:.15rem}
+.chip{align-self:flex-start;font-size:.78rem;font-weight:600;padding:0 .6rem;border-radius:99px;border:1.5px solid var(--ink)}
+.chip.l1{background:var(--bg)}.chip.l2{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}.chip.l3{background:var(--mark);color:#14263d}
+.btn.sm{padding:.3rem .7rem;font-size:.9rem;flex:none}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;text-align:center}
+.day{border:1.5px solid var(--line);border-radius:.5rem;padding:.3rem 0;display:flex;flex-direction:column;font-size:.85rem}
+.day.full{background:var(--okbg);border-color:var(--ok)}
+@media (max-width:760px){.tasks li{flex-wrap:wrap}}
+.big{font:800 2rem "Bricolage Grotesque","Noto Sans Thai",sans-serif}
+.sum{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin:.6rem 0 1rem}
+.tw{overflow-x:auto}.tb{border-collapse:collapse;width:100%;font-size:.95rem}
+.tb th,.tb td{border-bottom:1.5px solid var(--line);padding:.35rem .6rem;text-align:left;white-space:nowrap}
+.yes{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
+label{font-weight:600}.row label input{margin-top:.2rem}
+</style>
+</head>
+<body>
+<header><div class="top"><div><p class="greeting">Hello, Math Learners! 👋 Welcome to</p><h1 id="h1"></h1><p id="sub"></p></div><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="th">ไทย</button></div></div></header>
+<div class="wrap">
+<nav id="nav" aria-label="Topics"></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<footer id="ft"></footer>
+<script>
+var rnd=Math.random;var R=function(a,b){return Math.floor(rnd()*(b-a+1))+a};
+var gcd=function(a,b){a=Math.abs(a);b=Math.abs(b);return b?gcd(b,a%b):a};
+var bar=function(n,d){var s='<div class="bar" role="img" aria-label="'+n+'/'+d+'">';for(var i=0;i<d;i++)s+='<i'+(i<n?' class="on"':'')+'></i>';return s+'</div>'};
+var sg=function(n){return n<0?'('+n+')':''+n};
+var S={
+h1:{en:'Teacher Romilyn’s <span>Learning Website</span>',th:'Teacher Romilyn’s <span>Learning Website</span>'},
+sub:{en:'Pick a topic, read the short lesson, then practice with fresh questions as many times as you like.',th:'เลือกหัวข้อ อ่านบทเรียนสั้น ๆ แล้วฝึกทำโจทย์ใหม่ได้ไม่จำกัดครั้ง'},
+ft:{en:'Mistakes are how we learn. Keep practicing!',th:'ความผิดพลาดคือการเรียนรู้ ฝึกต่อไปนะ!'},
+ops:{en:'Operations',th:'การดำเนินการ'},skills:{en:'Fundamental skills',th:'ทักษะพื้นฐาน'},
+daily:{en:'Daily 10',th:'ฝึกประจำวัน 10 ข้อ'},prac:{en:'Practice',th:'ฝึกทำโจทย์'},
+chk:{en:'Check answer',th:'ตรวจคำตอบ'},nq:{en:'New question',th:'โจทย์ใหม่'},ans:{en:'Your answer',th:'คำตอบของคุณ'},
+empty:{en:'Type your answer first.',th:'พิมพ์คำตอบก่อน'},good:{en:'Correct! Well done. Try another.',th:'ถูกต้อง! เก่งมาก ลองข้อต่อไป'},
+bad:{en:'Not quite. The answer is ',th:'ยังไม่ถูก คำตอบคือ '},bad2:{en:'. Read the example above and try a new question.',th:' อ่านตัวอย่างด้านบนแล้วลองโจทย์ใหม่'},
+sc:{en:function(c,t){return 'Score: '+c+' correct out of '+t+' tries'},th:function(c,t){return 'คะแนน: ถูก '+c+' จาก '+t+' ครั้ง'}},
+simp:{en:'Simplify the ratio',th:'ทำอัตราส่วนให้ง่าย'},solve:{en:'Solve for x',th:'หาค่า x'},
+dt:{en:'Today’s 10 activities',th:'กิจกรรมวันนี้ 10 ข้อ'},
+dp:{en:'Tick each activity when you finish it. They go from basic to challenge.',th:'ติ๊กเมื่อทำแต่ละกิจกรรมเสร็จ เรียงจากพื้นฐานไปจนถึงท้าทาย'},
+dn:{en:function(n){return n+' of 10 done'},th:function(n){return 'เสร็จแล้ว '+n+' จาก 10'}},
+st:{en:function(n){return 'Streak: '+n+(n==1?' day':' days')},th:function(n){return 'ทำต่อเนื่อง: '+n+' วัน'}},
+go:{en:'Practice',th:'ไปฝึก'},wk:{en:'Last 7 days',th:'7 วันที่ผ่านมา'},
+rs:{en:'Clear today',th:'ล้างของวันนี้'},
+note:{en:'Progress is saved on this device only.',th:'ความก้าวหน้าบันทึกไว้ในเครื่องนี้เท่านั้น'},
+done:{en:'All 10 done! Great work today.',th:'ครบทั้ง 10 ข้อ! วันนี้ทำได้ยอดเยี่ยม'},
+lv:[{en:'Basic',th:'พื้นฐาน'},{en:'Intermediate',th:'ปานกลาง'},{en:'Advanced',th:'ก้าวหน้า'},{en:'Challenge',th:'ท้าทาย'}]};
+Object.assign(S,{
+who:{en:'Who is practicing?',th:'ใครกำลังฝึกอยู่?'},whop:{en:'Enter your nickname and class number. Your teacher will see your results.',th:'ใส่ชื่อเล่นและเลขที่ของคุณ ครูจะเห็นผลของคุณ'},
+nick:{en:'Nickname',th:'ชื่อเล่น'},num:{en:'Class number (1–99)',th:'เลขที่ (1–99)'},start:{en:'Start today’s 10',th:'เริ่มทำ 10 ข้อวันนี้'},
+need:{en:'Please type a nickname and a number from 1 to 99.',th:'กรุณาใส่ชื่อเล่นและเลขที่ 1 ถึง 99'},sw:{en:'Not you?',th:'ไม่ใช่คุณ?'},
+hi:{en:function(n,k){return'Hi, '+n+' (No. '+k+')'},th:function(n,k){return'สวัสดี '+n+' (เลขที่ '+k+')'}},
+qn:{en:function(i){return'Question '+i+' of 10'},th:function(i){return'ข้อ '+i+' จาก 10'}},
+sub:{en:'Submit answer',th:'ส่งคำตอบ'},nxt:{en:'Next question',th:'ข้อต่อไป'},see:{en:'See my results',th:'ดูผลของฉัน'},
+ans2:{en:'The correct answer is ',th:'คำตอบที่ถูกคือ '},res:{en:'Your results',th:'ผลของคุณ'},
+scr:{en:function(s){return'Score: '+s+' / 10'},th:function(s){return'คะแนน: '+s+' / 10'}},
+dte:{en:'Date',th:'วันที่'},st:{en:'Started',th:'เริ่ม'},fin:{en:'Finished',th:'เสร็จ'},dur:{en:'Time taken (min:sec)',th:'ใช้เวลา (นาที:วินาที)'},
+lev:{en:'Level',th:'ระดับ'},at:{en:'Answered at',th:'ตอบเมื่อ'},copy:{en:'Copy my result',th:'คัดลอกผลของฉัน'},copied:{en:'Copied!',th:'คัดลอกแล้ว'},
+sent:{en:'Sent to your teacher ✓',th:'ส่งให้ครูแล้ว ✓'},nosend:{en:'Could not send to your teacher. Use “Copy my result” and send it to your teacher.',th:'ส่งให้ครูไม่ได้ กด “คัดลอกผลของฉัน” แล้วส่งให้ครู'},
+back:{en:'Come back tomorrow for 10 new questions!',th:'พรุ่งนี้มาทำ 10 ข้อใหม่นะ!'},
+tt:{en:'Teacher dashboard',th:'หน้าครู'},csv:{en:'Download all results (CSV)',th:'ดาวน์โหลดผลทั้งหมด (CSV)'},
+none:{en:'No results for this date yet.',th:'ยังไม่มีผลของวันนี้'},prog:{en:'In progress',th:'กำลังทำ'},
+nodb:{en:'Shared results are not available in this view. Open the page from your claude.ai account.',th:'ดูผลรวมไม่ได้ในหน้านี้ กรุณาเปิดจากบัญชี claude.ai ของคุณ'},
+cnt:{en:function(n){return n+' student(s) practiced'},th:function(n){return'มีนักเรียนฝึก '+n+' คน'}},
+th:{en:['Nickname','No.','Done','Score','Started','Finished','Time (min:sec)'],th:['ชื่อเล่น','เลขที่','ทำแล้ว','คะแนน','เริ่ม','เสร็จ','ใช้เวลา (นาที:วินาที)']}});
+var T=[
+{id:'add',g:'ops',sym:'+',
+en:{n:'Addition',lead:'Addition puts amounts together to find the <b>sum</b>.',ex:'Example: <b>46 + 27</b><br>Ones: 6 + 7 = 13, write 3 and carry 1.<br>Tens: 4 + 2 + 1 = 7.<br>Answer: <b>73</b>',ul:['Line up digits by place value.','Start from the ones column.','Order does not matter: 5 + 8 = 8 + 5.'],tip:'Check yourself: subtract one number from the sum. You should get the other number.'},
+th:{n:'การบวก',lead:'การบวกคือการรวมจำนวนเข้าด้วยกันเพื่อหา <b>ผลบวก</b>',ex:'ตัวอย่าง: <b>46 + 27</b><br>หลักหน่วย: 6 + 7 = 13 เขียน 3 ทดไว้ 1<br>หลักสิบ: 4 + 2 + 1 = 7<br>คำตอบ: <b>73</b>',ul:['เรียงตัวเลขให้ตรงตามหลัก','เริ่มบวกจากหลักหน่วย','สลับที่ได้: 5 + 8 = 8 + 5'],tip:'ตรวจคำตอบ: ลบจำนวนหนึ่งออกจากผลบวก ควรได้อีกจำนวนหนึ่ง'},
+gen:function(){var a=R(10,499),b=R(10,499);return{q:a+' + '+b,a:a+b}}},
+{id:'sub',g:'ops',sym:'−',
+en:{n:'Subtraction',lead:'Subtraction finds the <b>difference</b>: how much is left, or how far apart two numbers are.',ex:'Example: <b>82 − 37</b><br>Ones: 2 is smaller than 7, so borrow 1 ten. 12 − 7 = 5.<br>Tens: 7 − 3 = 4.<br>Answer: <b>45</b>',ul:['Always write the larger number on top.','Borrow from the next column when the top digit is smaller.','Order matters: 9 − 4 is not 4 − 9.'],tip:'Check yourself: add your answer to the number you subtracted. You should get the starting number.'},
+th:{n:'การลบ',lead:'การลบคือการหา <b>ผลต่าง</b> ว่าเหลือเท่าไร หรือสองจำนวนต่างกันเท่าไร',ex:'ตัวอย่าง: <b>82 − 37</b><br>หลักหน่วย: 2 น้อยกว่า 7 จึงยืม 1 สิบ ได้ 12 − 7 = 5<br>หลักสิบ: 7 − 3 = 4<br>คำตอบ: <b>45</b>',ul:['เขียนจำนวนที่มากกว่าไว้ด้านบนเสมอ','ยืมจากหลักถัดไปเมื่อเลขด้านบนน้อยกว่า','ลำดับมีผล: 9 − 4 ไม่เท่ากับ 4 − 9'],tip:'ตรวจคำตอบ: นำคำตอบไปบวกกับจำนวนที่ลบ ควรได้จำนวนตั้งต้น'},
+gen:function(){var a=R(50,999),b=R(10,a-1);return{q:a+' − '+b,a:a-b}}},
+{id:'mul',g:'ops',sym:'×',
+en:{n:'Multiplication',lead:'Multiplication is repeated addition. 4 × 3 means four groups of 3, or 3 + 3 + 3 + 3.',ex:'Example: <b>14 × 6</b><br>Split 14 into 10 + 4.<br>10 × 6 = 60 and 4 × 6 = 24.<br>60 + 24 = <b>84</b>',ul:['The product is the answer to a multiplication.','Order does not matter: 6 × 7 = 7 × 6.','Any number times 0 is 0. Any number times 1 is itself.'],tip:'Learn your times tables up to 12 × 12. They make every other topic faster.'},
+th:{n:'การคูณ',lead:'การคูณคือการบวกซ้ำ ๆ 4 × 3 หมายถึง 3 จำนวน 4 กลุ่ม หรือ 3 + 3 + 3 + 3',ex:'ตัวอย่าง: <b>14 × 6</b><br>แยก 14 เป็น 10 + 4<br>10 × 6 = 60 และ 4 × 6 = 24<br>60 + 24 = <b>84</b>',ul:['ผลคูณคือคำตอบของการคูณ','สลับที่ได้: 6 × 7 = 7 × 6','จำนวนใด ๆ คูณ 0 ได้ 0 และคูณ 1 ได้จำนวนนั้น'],tip:'ท่องสูตรคูณถึง 12 × 12 จะช่วยให้ทำเรื่องอื่นได้เร็วขึ้น'},
+gen:function(){var a=R(2,12),b=R(2,12);return{q:a+' × '+b,a:a*b}}},
+{id:'div',g:'ops',sym:'÷',
+en:{n:'Division',lead:'Division shares an amount into equal groups, or asks how many times one number fits into another.',ex:'Example: <b>56 ÷ 7</b><br>Ask: 7 times what makes 56?<br>7 × 8 = 56, so the <b>quotient</b> is <b>8</b>.',ul:['Dividend ÷ divisor = quotient.','Division is the opposite of multiplication.','You cannot divide by 0.'],tip:'Check yourself: multiply the quotient by the divisor. You should get the dividend.'},
+th:{n:'การหาร',lead:'การหารคือการแบ่งเท่า ๆ กัน หรือถามว่าจำนวนหนึ่งอยู่ในอีกจำนวนหนึ่งได้กี่ครั้ง',ex:'ตัวอย่าง: <b>56 ÷ 7</b><br>ถามว่า 7 คูณอะไรได้ 56<br>7 × 8 = 56 ดังนั้น <b>ผลหาร</b> คือ <b>8</b>',ul:['ตัวตั้ง ÷ ตัวหาร = ผลหาร','การหารเป็นการดำเนินการตรงข้ามกับการคูณ','ห้ามหารด้วย 0'],tip:'ตรวจคำตอบ: นำผลหารคูณตัวหาร ควรได้ตัวตั้ง'},
+gen:function(){var b=R(2,12),c=R(2,12);return{q:(b*c)+' ÷ '+b,a:c}}},
+{id:'int',g:'skills',sym:'±',
+en:{n:'Integers',lead:'Integers are whole numbers that can be negative, zero or positive: … −3, −2, −1, 0, 1, 2, 3 …',ex:'On a number line, right means bigger and left means smaller.<br><b>−2 + 5 = 3</b> (start at −2, move 5 right)<br><b>3 − 7 = −4</b> (start at 3, move 7 left)',ul:['Subtracting a negative is the same as adding: 5 − (−2) = 7.','Positive × positive = positive. Negative × negative = positive.','Positive × negative = negative.'],tip:'Same signs give a positive answer when you multiply or divide. Different signs give a negative.'},
+th:{n:'จำนวนเต็ม',lead:'จำนวนเต็มคือจำนวนที่เป็นลบ ศูนย์ หรือบวกก็ได้: … −3, −2, −1, 0, 1, 2, 3 …',ex:'บนเส้นจำนวน ขวามือมากกว่า ซ้ายมือน้อยกว่า<br><b>−2 + 5 = 3</b> (เริ่มที่ −2 เดินขวา 5)<br><b>3 − 7 = −4</b> (เริ่มที่ 3 เดินซ้าย 7)',ul:['การลบจำนวนลบเท่ากับการบวก: 5 − (−2) = 7','บวก × บวก = บวก และ ลบ × ลบ = บวก','บวก × ลบ = ลบ'],tip:'เมื่อคูณหรือหาร เครื่องหมายเหมือนกันได้ผลเป็นบวก เครื่องหมายต่างกันได้ผลเป็นลบ'},
+gen:function(){var a=R(-12,12),b=R(-12,12),o=['+','−','×'][R(0,2)];return{q:sg(a)+' '+o+' '+sg(b),a:o=='+'?a+b:o=='−'?a-b:a*b}}},
+{id:'frac',g:'skills',sym:'½',
+en:{n:'Fractions',lead:'A fraction shows part of a whole. The <b>denominator</b> (bottom) is how many equal parts. The <b>numerator</b> (top) is how many parts you have.',ex:'<b>3/4</b> of a bar:{bar}<b>Adding</b> with the same denominator: add the tops, keep the bottom.<br>2/7 + 3/7 = <b>5/7</b>',ul:['Simplify by dividing top and bottom by the same number: 6/8 = 3/4.','Different denominators? Find a common denominator first.'],tip:'Type fractions like 3/4. Simplified answers are best, but equal fractions are accepted.'},
+th:{n:'เศษส่วน',lead:'เศษส่วนแสดงส่วนหนึ่งของทั้งหมด <b>ส่วน</b> (ตัวล่าง) คือจำนวนส่วนที่เท่ากัน <b>เศษ</b> (ตัวบน) คือจำนวนส่วนที่มี',ex:'<b>3/4</b> ของแถบ:{bar}<b>การบวก</b> เมื่อส่วนเท่ากัน: บวกเศษ ส่วนคงเดิม<br>2/7 + 3/7 = <b>5/7</b>',ul:['ทำให้เป็นเศษส่วนอย่างต่ำโดยหารเศษและส่วนด้วยจำนวนเดียวกัน: 6/8 = 3/4','ถ้าส่วนต่างกัน ให้หาส่วนร่วมก่อน'],tip:'พิมพ์เศษส่วนแบบ 3/4 เศษส่วนอย่างต่ำดีที่สุด แต่เศษส่วนที่เท่ากันก็ถูกต้อง'},
+gen:function(){var d=R(3,12),a=R(1,d-2),b=R(1,d-1-a);return{q:a+'/'+d+' + '+b+'/'+d,a:(a+b)+'/'+d,f:1}}},
+{id:'ratio',g:'skills',sym:':',
+en:{n:'Ratios',lead:'A ratio compares two quantities. A bag with 6 red and 9 blue marbles has a red to blue ratio of <b>6 : 9</b>.',ex:'Simplify by dividing both numbers by their greatest common factor.<br>6 : 9 ÷ 3 = <b>2 : 3</b>',ul:['Order matters: red to blue is not blue to red.','Ratios can compare parts to parts or a part to the whole.','Units must match before you compare.'],tip:'Write your answer like 2:3 (with a colon).'},
+th:{n:'อัตราส่วน',lead:'อัตราส่วนใช้เปรียบเทียบปริมาณสองอย่าง ถุงที่มีลูกแก้วสีแดง 6 เม็ดและสีน้ำเงิน 9 เม็ด มีอัตราส่วนแดงต่อน้ำเงินเป็น <b>6 : 9</b>',ex:'ทำให้ง่ายโดยหารทั้งสองจำนวนด้วยตัวหารร่วมมาก<br>6 : 9 ÷ 3 = <b>2 : 3</b>',ul:['ลำดับสำคัญ: แดงต่อน้ำเงินไม่เหมือนน้ำเงินต่อแดง','เปรียบเทียบได้ทั้งส่วนต่อส่วน หรือส่วนต่อทั้งหมด','หน่วยต้องเหมือนกันก่อนเปรียบเทียบ'],tip:'เขียนคำตอบแบบ 2:3 (ใช้เครื่องหมายทวิภาค)'},
+gen:function(){var k=R(2,9),a=R(1,7),b=R(1,7);while(gcd(a,b)>1||a==b){a=R(1,7);b=R(1,7)}return{p:'simp',q:(a*k)+' : '+(b*k),a:a+':'+b,r:1}}},
+{id:'prop',g:'skills',sym:'=',
+en:{n:'Proportions',lead:'A proportion says two ratios are equal, like <b>2/3 = 8/12</b>.',ex:'Solve <b>3/5 = x/20</b><br>Cross multiply: 3 × 20 = 5 × x<br>60 = 5x, so x = 60 ÷ 5 = <b>12</b>',ul:['Cross multiplication works because equal ratios give equal products.','Use proportions for recipes, maps, prices and speed.'],tip:'Real life: 3 pens cost 12 baht. How much for 7 pens? Set up 3/12 = 7/x.'},
+th:{n:'สัดส่วน',lead:'สัดส่วนบอกว่าอัตราส่วนสองอัตราส่วนเท่ากัน เช่น <b>2/3 = 8/12</b>',ex:'แก้สมการ <b>3/5 = x/20</b><br>คูณไขว้: 3 × 20 = 5 × x<br>60 = 5x ดังนั้น x = 60 ÷ 5 = <b>12</b>',ul:['การคูณไขว้ใช้ได้เพราะอัตราส่วนที่เท่ากันให้ผลคูณไขว้เท่ากัน','ใช้สัดส่วนกับสูตรอาหาร แผนที่ ราคา และความเร็ว'],tip:'ชีวิตจริง: ปากกา 3 ด้ามราคา 12 บาท ปากกา 7 ด้ามราคาเท่าไร ตั้งสัดส่วน 3/12 = 7/x'},
+gen:function(){var a=R(2,9),b=R(2,9),k=R(2,6);return{p:'solve',q:a+'/'+b+' = x/'+(b*k),a:a*k}}},
+ {id:'alg',g:'skills',sym:'x',
+ en:{n:'Basic Algebra',lead:'Algebra uses letters, called <b>variables</b>, to represent unknown numbers.',ex:'Example: <b>x + 5 = 12</b><br>Subtract 5 from both sides.<br>x = 12 − 5<br>Answer: <b>x = 7</b>',ul:['A variable is a letter that represents a number.','Like terms have the same variable and power: 3x + 2x = 5x.','Keep an equation balanced by doing the same operation on both sides.'],tip:'To solve an equation, isolate the variable using inverse operations.'},
+ th:{n:'พีชคณิตเบื้องต้น',lead:'พีชคณิตใช้ตัวอักษรที่เรียกว่า <b>ตัวแปร</b> เพื่อแทนจำนวนที่ไม่ทราบค่า',ex:'ตัวอย่าง: <b>x + 5 = 12</b><br>ลบ 5 ทั้งสองข้าง<br>x = 12 − 5<br>คำตอบ: <b>x = 7</b>',ul:['ตัวแปรคือตัวอักษรที่ใช้แทนจำนวน','พจน์คล้ายกันมีตัวแปรและเลขชี้กำลังเหมือนกัน: 3x + 2x = 5x','รักษาสมดุลของสมการโดยทำเหมือนกันทั้งสองข้าง'],tip:'แก้สมการโดยแยกตัวแปรให้อยู่เพียงลำพังด้วยการดำเนินการตรงข้าม'},
+ gen:function(){var a=R(2,15),b=R(2,15);return{p:'solve',q:'x + '+a+' = '+(a+b),a:b}}},
+ {id:'geo',g:'skills',sym:'△',
+ en:{n:'Geometry',lead:'Geometry is the study of <b>shapes, sizes, angles and positions</b>.',ex:'A triangle has three sides.<br>The sum of its interior angles is <b>180°</b>.<br>Example: 50° + 60° + 70° = <b>180°</b>.',ul:['A right angle measures 90°.','A quadrilateral has four sides.','The angles on a straight line add up to 180°.'],tip:'When solving angle problems, identify the shape and the angle rule first.'},
+ th:{n:'เรขาคณิต',lead:'เรขาคณิตคือการศึกษาเกี่ยวกับ <b>รูปทรง ขนาด มุม และตำแหน่ง</b>',ex:'รูปสามเหลี่ยมมีสามด้าน<br>ผลรวมของมุมภายในเท่ากับ <b>180°</b><br>ตัวอย่าง: 50° + 60° + 70° = <b>180°</b>',ul:['มุมฉากมีขนาด 90°','รูปสี่เหลี่ยมมีสี่ด้าน','มุมบนเส้นตรงรวมกันได้ 180°'],tip:'เมื่อแก้โจทย์มุม ให้ระบุรูปทรงและกฎของมุมก่อน'},
+ gen:function(){var a=R(25,80),b=R(25,150-a);return{q:a+'° + '+b+'° + x = 180°; find x',a:180-a-b}}},
+ {id:'cir',g:'skills',sym:'○',
+ en:{n:'Circles',lead:'A <b>circle</b> is a plane figure whose points are all equally distant from its centre.',ex:'Radius = distance from centre to circumference.<br>Diameter = 2 × radius.<br>Circumference = <b>2πr</b><br>Area = <b>πr²</b>.',ul:['The diameter passes through the centre.','The radius is half the diameter.','Use π ≈ 3.14 when an approximation is needed.'],tip:'If the radius is 5 cm, the diameter is 10 cm and the area is 25π cm².'},
+ th:{n:'วงกลม',lead:'<b>วงกลม</b> คือรูปบนระนาบที่ทุกจุดอยู่ห่างจากจุดศูนย์กลางเท่ากัน',ex:'รัศมี = ระยะจากจุดศูนย์กลางถึงเส้นรอบวง<br>เส้นผ่านศูนย์กลาง = 2 × รัศมี<br>ความยาวเส้นรอบวง = <b>2πr</b><br>พื้นที่ = <b>πr²</b>',ul:['เส้นผ่านศูนย์กลางผ่านจุดศูนย์กลาง','รัศมีมีความยาวครึ่งหนึ่งของเส้นผ่านศูนย์กลาง','ใช้ π ≈ 3.14 เมื่อต้องการค่าประมาณ'],tip:'ถ้ารัศมี 5 ซม. เส้นผ่านศูนย์กลางเท่ากับ 10 ซม. และพื้นที่เท่ากับ 25π ตร.ซม.'},
+ gen:function(){var r=R(2,12);return{q:'Find the diameter if radius = '+r+' cm',a:2*r}}},
+ {id:'stat',g:'skills',sym:'▥',
+ en:{n:'Statistics',lead:'Statistics is the study of collecting, organizing, analysing and interpreting <b>data</b>.',ex:'Data: <b>2, 4, 4, 6, 9</b><br>Mean = 25 ÷ 5 = 5<br>Median = 4<br>Mode = 4',ul:['Mean: sum of values divided by the number of values.','Median: middle value after arranging the data.','Mode: value that occurs most frequently.'],tip:'Always arrange the data from smallest to largest before finding the median.'},
+ th:{n:'สถิติ',lead:'สถิติคือการศึกษาเกี่ยวกับการรวบรวม จัดระเบียบ วิเคราะห์ และแปลความหมายของ <b>ข้อมูล</b>',ex:'ข้อมูล: <b>2, 4, 4, 6, 9</b><br>ค่าเฉลี่ย = 25 ÷ 5 = 5<br>มัธยฐาน = 4<br>ฐานนิยม = 4',ul:['ค่าเฉลี่ย: ผลรวมของข้อมูลหารด้วยจำนวนข้อมูล','มัธยฐาน: ค่าตรงกลางเมื่อเรียงข้อมูลแล้ว','ฐานนิยม: ค่าที่ปรากฏบ่อยที่สุด'],tip:'เรียงข้อมูลจากน้อยไปมากก่อนหามัธยฐานเสมอ'},
+ gen:function(){var a=R(1,9),b=R(1,9),c=R(1,9);return{q:'Find the mean of '+a+', '+b+', '+c,a:(a+b+c)/3}}}];
+
+var lang='en',cur='daily',score=0,tries=0,cq;
+try{var sl=localStorage.getItem('mb_lang');lang=sl?sl:((navigator.language||'').slice(0,2)=='th'?'th':'en')}catch(e){}
+var $=function(i){return document.getElementById(i)};
+var tx=function(k){return S[k][lang]};
+function topic(id){return T.filter(function(t){return t.id==id})[0]}
+function chrome(){document.documentElement.lang=lang;$('h1').innerHTML=tx('h1');$('sub').textContent=tx('sub');$('ft').textContent=tx('ft');
+document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l==lang)});
+var h='',g='';h+='<button data-id="daily"'+(cur=='daily'?' aria-current="true"':'')+'><span>'+tx('daily')+'</span><span class="sym" aria-hidden="true">✓</span></button>';
+if(isT)h+='<button data-id="teacher"'+(cur=='teacher'?' aria-current="true"':'')+'><span>'+tx('tt')+'</span><span class="sym" aria-hidden="true">★</span></button>';T.forEach(function(t){if(t.g!=g){g=t.g;h+='<h2>'+tx(g)+'</h2>'}h+='<button data-id="'+t.id+'"'+(t.id==cur?' aria-current="true"':'')+'><span>'+t[lang].n+'</span><span class="sym" aria-hidden="true">'+t.sym+'</span></button>'});$('nav').innerHTML=h}
+function show(id){if(unsub){unsub();unsub=null}cur=id;score=0;tries=0;chrome();id=='daily'?daily():id=='teacher'?teacher():lesson(topic(id))}
+function lesson(t){var c=t[lang],m=$('main');
+m.innerHTML='<h2>'+c.n+'</h2><p class="lead">'+c.lead+'</p><div class="ex">'+c.ex.replace('{bar}',bar(3,4))+'</div><ul>'+c.ul.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div class="tip">'+c.tip+'</div><div class="practice"><h3>'+tx('prac')+'</h3><div class="q" id="q"></div><div class="row"><input id="in" aria-label="'+tx('ans')+'" autocomplete="off"><button class="btn" id="chk">'+tx('chk')+'</button><button class="btn alt" id="nx">'+tx('nq')+'</button></div><div id="fb" role="status" aria-live="polite"></div><p class="score" id="sc"></p></div>';
+$('chk').onclick=check;$('nx').onclick=nextQ;$('in').onkeydown=function(e){if(e.key=='Enter')check()};nextQ()}
+function nextQ(){cq=topic(cur).gen();$('q').textContent=cq.p?tx(cq.p)+': '+cq.q:cq.q+' = ?';var i=$('in');i.value='';i.focus({preventScroll:true});$('fb').className='';$('fb').textContent='';sc()}
+function sc(){$('sc').textContent=tries?S.sc[lang](score,tries):''}
+function fr(s){var p=s.split('/');return[+p[0],p.length>1?+p[1]:1]}
+function check(){var v=$('in').value.replace(/\s/g,'').replace('−','-'),f=$('fb'),ok=false;if(!v){f.className='bad';f.textContent=tx('empty');return}
+if(cq.f){var u=fr(v),c=fr(cq.a);ok=u[1]&&isFinite(u[0])&&u[0]*c[1]==c[0]*u[1]}
+else if(cq.r){var p=v.split(':'),w=cq.a.split(':');ok=p.length==2&&+p[0]>0&&+p[1]>0&&+p[0]*w[1]==+p[1]*w[0]&&gcd(+p[0],+p[1])==1}
+else ok=/^-?\d+$/.test(v)&&+v===cq.a;
+tries++;if(ok){score++;f.className='ok';f.textContent=tx('good')}else{f.className='bad';f.textContent=tx('bad')+cq.a+tx('bad2')}sc()}
+/* daily quiz */
+var db=null,isT=false,me=null,rec=null,unsub=null,qL=[],all=[];
+var p2=n=>(n<10?'0':'')+n;
+function dk(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function mb(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+/* Daily 10: randomly mix only the four basic operations. */
+var DG=Array.from({length:10},function(){return function(){
+var op=R(0,3),a,b;
+if(op===0){a=R(10,99);b=R(1,99);return{q:a+' + '+b,a:a+b};}
+if(op===1){a=R(10,99);b=R(1,99);if(b>a){var t=a;a=b;b=t;}return{q:a+' − '+b,a:a-b};}
+if(op===2){a=R(2,12);b=R(2,12);return{q:a+' × '+b,a:a*b};}
+a=R(2,12);b=R(2,12);return{q:(a*b)+' ÷ '+a,a:b};
+};});
+function qs(){rnd=mb(hs(dk()));var l=DG.map(f=>f());rnd=Math.random;return l}
+var esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+var fT=i=>i?new Date(i).toLocaleTimeString(lang=='th'?'th-TH':'en-GB'):'–';
+var fD=(a,b)=>{if(!a||!b)return'–';var s=Math.round((new Date(b)-new Date(a))/1000);return Math.floor(s/60)+':'+p2(s%60)};
+var bd=i=>i<3?0:i<6?1:i<9?2:3, lb=i=>S.lv[bd(i)][lang];
+function qt(c){return c.p?tx(c.p)+': '+c.q:typeof c.q=='object'?c.q[lang]:c.q+' = ?'}
+function judge(v,c){v=v.replace(/\s/g,'').replace('−','-');if(!v)return null;
+if(c.f){var u=fr(v),w=fr(c.a);return!!(u[1]&&isFinite(u[0])&&u[0]*w[1]==w[0]*u[1])}
+if(c.r){var p=v.split(':'),w2=c.a.split(':');return p.length==2&&+p[0]>0&&+p[1]>0&&+p[0]*w2[1]==+p[1]*w2[0]&&gcd(+p[0],+p[1])==1}
+return/^-?\d+$/.test(v)&&+v===c.a}
+var rk=()=>'mb_rec_'+dk()+'_'+me.num+'_'+hs(me.nick);
+function lr(){try{return JSON.parse(localStorage.getItem(rk()))}catch(e){return null}}
+function sr(){try{localStorage.setItem(rk(),JSON.stringify(rec))}catch(e){}}
+var sc10=()=>rec.items.filter(x=>x.ok).length;
+var uid=null;
+async function push(){if(!db||!uid)return false;try{var r=db.doc('results/'+uid),sn=await r.get(),d=sn.exists?sn.data():{},days=d.days||{};days[dk()]={start:rec.start,finish:rec.finish||'',items:rec.items,score:sc10(),done:rec.items.length};await r.set({nick:me.nick,num:me.num,days:days});return true}catch(e){return false}}
+var head=()=>'<div class="stats"><b>'+esc(S.hi[lang](me.nick,me.num))+'</b><button class="btn alt sm" id="sw">'+tx('sw')+'</button></div>';
+function login(){$('main').innerHTML='<h2>'+tx('who')+'</h2><p class="lead">'+tx('whop')+'</p><div class="row"><label>'+tx('nick')+'<br><input id="nk" maxlength="20" autocomplete="off"></label><label>'+tx('num')+'<br><input id="nm" type="number" min="1" max="99" inputmode="numeric"></label></div><p><button class="btn" id="go">'+tx('start')+'</button></p><div id="fb" role="status"></div>';
+$('go').onclick=()=>{var n=$('nk').value.trim(),k=parseInt($('nm').value,10);if(!n||!(k>=1&&k<=99)){$('fb').className='bad';$('fb').textContent=tx('need');return}me={nick:n,num:k};try{localStorage.setItem('mb_me',JSON.stringify(me))}catch(e){}daily()}}
+function daily(){if(!me){try{me=JSON.parse(localStorage.getItem('mb_me'))}catch(e){}}
+if(!me)return login();
+rec=lr();if(!rec){rec={start:new Date().toISOString(),items:[],finish:''};sr();push()}
+qL=qs();if(rec.items.length>=10)return results();
+var i=rec.items.length;
+$('main').innerHTML=head()+'<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+i+'"><i style="width:'+i*10+'%"></i></div><p class="stats"><b>'+S.qn[lang](i+1)+'</b><span class="chip l'+bd(i)+'">'+lb(i)+'</span></p><div class="q">'+esc(qt(qL[i]))+'</div><div class="row"><input id="in" aria-label="'+tx('ans')+'" autocomplete="off"><button class="btn" id="sb">'+tx('sub')+'</button></div><div id="fb" role="status" aria-live="polite"></div>';
+$('sb').onclick=submit;$('in').onkeydown=e=>{if(e.key=='Enter')submit()};$('in').focus({preventScroll:true})}
+function submit(){var inp=$('in'),i=rec.items.length,ok=judge(inp.value,qL[i]),f=$('fb');if(ok===null){f.className='bad';f.textContent=tx('empty');return}
+var it={a:inp.value.trim().slice(0,30),ok:ok,t:new Date().toISOString()};rec.items.push(it);var last=rec.items.length==10;if(last)rec.finish=it.t;sr();push();
+inp.disabled=true;$('sb').disabled=true;f.className=ok?'ok':'bad';f.textContent=ok?tx('good'):tx('ans2')+qL[i].a;
+var b=document.createElement('button');b.className='btn';b.textContent=last?tx('see'):tx('nxt');b.onclick=daily;f.appendChild(document.createElement('br'));f.appendChild(b);b.focus()}
+function results(){var s=sc10(),h=head()+'<h2>'+tx('res')+'</h2><div class="stats"><b class="big">'+S.scr[lang](s)+'</b></div><div class="week sum"><div class="day"><span>'+tx('dte')+'</span><b>'+dk()+'</b></div><div class="day"><span>'+tx('st')+'</span><b>'+fT(rec.start)+'</b></div><div class="day"><span>'+tx('fin')+'</span><b>'+fT(rec.finish)+'</b></div><div class="day"><span>'+tx('dur')+'</span><b>'+fD(rec.start,rec.finish)+'</b></div></div><div class="tw"><table class="tb"><tr><th>#</th><th>'+tx('lev')+'</th><th></th><th>'+tx('ans')+'</th><th>'+tx('at')+'</th></tr>';
+rec.items.forEach((x,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+lb(i)+'</td><td class="'+(x.ok?'yes':'no')+'">'+(x.ok?'✓':'✗')+'</td><td>'+esc(x.a)+'</td><td>'+fT(x.t)+'</td></tr>'});
+$('main').innerHTML=h+'</table></div><p><button class="btn" id="cp">'+tx('copy')+'</button></p><p class="score" id="sent"></p><div class="tip">'+tx('back')+'</div>';
+$('cp').onclick=()=>{var t='Math Basics | '+dk()+' | '+me.nick+' (No. '+me.num+') | '+s+'/10 | '+fT(rec.start)+' - '+fT(rec.finish)+' ('+fD(rec.start,rec.finish)+') | '+rec.items.map((x,i)=>(i+1)+(x.ok?'✓':'✗')).join(' ');try{navigator.clipboard.writeText(t).then(()=>{$('cp').textContent=tx('copied')},()=>{})}catch(e){}};
+push().then(ok=>{var e=$('sent');if(e)e.textContent=ok?tx('sent'):tx('nosend')})}
+/* teacher */
+function teacher(){$('main').innerHTML='<h2>'+tx('tt')+'</h2>'+(db?'<div class="row"><label>'+tx('dte')+'<br><input type="date" id="td" value="'+dk()+'"></label><button class="btn alt" id="csv">'+tx('csv')+'</button></div><div id="tbl" class="tw"></div>':'<p>'+tx('nodb')+'</p>');
+if(!db)return;$('td').onchange=draw;$('csv').onclick=csv;
+unsub=db.collection('results').onSnapshot(s=>{all=[];s.docs.forEach(d=>{var v=d.data()||{},ds=v.days||{};Object.keys(ds).forEach(k=>all.push(Object.assign({nick:v.nick,num:v.num,date:k},ds[k])))});draw()},()=>{$('tbl').textContent=tx('nodb')})}
+function draw(){var d=$('td'),t=$('tbl');if(!d||!t)return;var r=all.filter(x=>x.date==d.value).sort((a,b)=>String(a.nick).localeCompare(String(b.nick)));
+if(!r.length){t.textContent=tx('none');return}
+var h='<p><b>'+S.cnt[lang](r.length)+'</b></p><table class="tb"><tr>'+S.th[lang].map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+r.forEach(x=>{h+='<tr><td>'+esc(x.nick)+'</td><td>'+esc(x.num)+'</td><td>'+esc(x.done)+'/10</td><td><b>'+esc(x.score)+'</b></td><td>'+fT(x.start)+'</td><td>'+(x.finish?fT(x.finish):tx('prog'))+'</td><td>'+fD(x.start,x.finish)+'</td></tr>'});t.innerHTML=h+'</table>'}
+function csv(){var q=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},hd=['date','nickname','number','done','score','start','finish'];
+for(var i=1;i<=10;i++)hd.push('Q'+i+' answer','Q'+i+' correct','Q'+i+' time');
+var rows=[hd.join(',')];all.slice().sort((a,b)=>String(a.date+a.nick).localeCompare(String(b.date+b.nick))).forEach(x=>{var c=[x.date,x.nick,x.num,x.done,x.score,x.start,x.finish];(x.items||[]).forEach(y=>c.push(y.a,y.ok?'yes':'no',y.t));rows.push(c.map(q).join(','))});
+claude.use('downloads').then(d=>d&&d.save({filename:'math-results.csv',data:'\ufeff'+rows.join('\n')})).catch(()=>{})}
+$('main').onclick=e=>{if(e.target.id=='sw'){me=null;try{localStorage.removeItem('mb_me')}catch(x){}daily()}};
+$('nav').onclick=function(e){var b=e.target.closest('button');if(b)show(b.dataset.id)};
+document.querySelector('.lang').onclick=function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('mb_lang',lang)}catch(x){}show(cur)};
+show('daily');
+if(window.claude&&claude.use){claude.use('user').then(u=>u&&u.canEdit()).then(v=>{if(v){isT=true;chrome()}}).catch(()=>{});claude.use('db').then(d=>{db=d}).catch(()=>{});claude.use('user').then(u=>u&&u.id()).then(i=>{uid=i}).catch(()=>{})}
+</script>
+</body>
+</html>
